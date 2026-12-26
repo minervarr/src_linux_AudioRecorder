@@ -3,3 +3,9 @@
 compile_commands.json
 .cache/
 .clangd
+
+# Build output and packages
+build/
+dist/
+__pycache__/
+*.pyc
