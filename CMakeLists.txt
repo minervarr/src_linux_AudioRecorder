@@ -2,15 +2,13 @@
 #
 #   scripts/build.sh                 Release into build/linux
 #
-# Shared first-party libraries: ONE checkout of each next to this repository (siblings), never a per-app copy.
-# Override with -DVK_CANVAS_DIR=... -DFONT_ENGINE_DIR=... -DVKC_DIR=...
+# Libraries bundled as submodules of this repository: src_VkCanvasLbLaw (it nests src_VulkanFontEngine).
+# Override with -DVK_CANVAS_DIR=... -DFONT_ENGINE_DIR=...
 cmake_minimum_required(VERSION 3.22)
 project(audio_recorder_linux LANGUAGES C CXX)
 
-get_filename_component(MINERVARR_ROOT "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
-set(VK_CANVAS_DIR   "${MINERVARR_ROOT}/src_VkCanvasLbLaw"   CACHE PATH "src_VkCanvasLbLaw checkout (shared)")
-set(FONT_ENGINE_DIR "${MINERVARR_ROOT}/src_VulkanFontEngine" CACHE PATH "src_VulkanFontEngine checkout (shared)")
-set(VKC_DIR         "${MINERVARR_ROOT}/src_VkCompute"        CACHE PATH "src_VkCompute checkout (shared, optional)")
+set(VK_CANVAS_DIR   "${CMAKE_CURRENT_LIST_DIR}/src_VkCanvasLbLaw" CACHE PATH "src_VkCanvasLbLaw submodule")
+set(FONT_ENGINE_DIR "${VK_CANVAS_DIR}/src_VulkanFontEngine" CACHE PATH "src_VulkanFontEngine (nested in the canvas)")
 set(APP_SHELL_DIR   ${VK_CANVAS_DIR}/app_shell)
 
 set(CMAKE_CXX_STANDARD 17)

@@ -1,3 +1,6 @@
 [submodule "src_AudioRecorder"]
 	path = src_AudioRecorder
 	url = https://github.com/minervarr/src_AudioRecorder.git
+[submodule "src_VkCanvasLbLaw"]
+	path = src_VkCanvasLbLaw
+	url = https://github.com/minervarr/src_VkCanvasLbLaw.git
