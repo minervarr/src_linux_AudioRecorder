@@ -1,5 +1,5 @@
 # glue/: this application's WORKING COPY of the Linux (Wayland) glue of the Vulkan canvas engine, copied from
-# test_VkCanvasLbLaw/glue/linux (recipe: doc_VkCanvasLbLaw/recipes/RECIPE_LINUX_WAYLAND.tex). Added AFTER the
+# test_VulkanCanvas/glue/linux (recipe: doc_VulkanCanvas/recipes/RECIPE_LINUX_WAYLAND.tex). Added AFTER the
 # engine and app_shell by the CMakeLists.txt of this repository.
 #
 # Targets: vk_canvas_wayland (window, input, surface), app_shell_wayland (the Host implementation).
@@ -92,8 +92,8 @@ target_link_libraries(vk_canvas_wayland
 
 # ── app_shell Host for Wayland (was app_shell/os/wayland_host.cc, target app_shell_wayland) ──────────────
 if(NOT VK_CANVAS_DIR)
-    set(VK_CANVAS_DIR ${CMAKE_CURRENT_LIST_DIR}/../../src_VkCanvasLbLaw CACHE PATH
-        "src_VkCanvasLbLaw source root")
+    set(VK_CANVAS_DIR ${CMAKE_CURRENT_LIST_DIR}/../../src_VulkanCanvas CACHE PATH
+        "src_VulkanCanvas source root")
 endif()
 if(TARGET app_shell)
     add_library(app_shell_wayland STATIC wayland_host.cc)

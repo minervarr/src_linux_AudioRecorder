@@ -2,12 +2,12 @@
 #
 #   scripts/build.sh                 Release into build/linux
 #
-# Libraries bundled as submodules of this repository: src_VkCanvasLbLaw (it nests src_VulkanFontEngine).
+# Libraries bundled as submodules of this repository: src_VulkanCanvas (it nests src_VulkanFontEngine).
 # Override with -DVK_CANVAS_DIR=... -DFONT_ENGINE_DIR=...
 cmake_minimum_required(VERSION 3.22)
 project(audio_recorder_linux LANGUAGES C CXX)
 
-set(VK_CANVAS_DIR   "${CMAKE_CURRENT_LIST_DIR}/src_VkCanvasLbLaw" CACHE PATH "src_VkCanvasLbLaw submodule")
+set(VK_CANVAS_DIR   "${CMAKE_CURRENT_LIST_DIR}/src_VulkanCanvas" CACHE PATH "src_VulkanCanvas submodule")
 set(FONT_ENGINE_DIR "${VK_CANVAS_DIR}/src_VulkanFontEngine" CACHE PATH "src_VulkanFontEngine (nested in the canvas)")
 set(APP_SHELL_DIR   ${VK_CANVAS_DIR}/app_shell)
 

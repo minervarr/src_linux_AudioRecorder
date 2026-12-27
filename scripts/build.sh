@@ -41,8 +41,8 @@ if [[ ! -f src_AudioRecorder/src_AudioEngine/CMakeLists.txt ]]; then
     echo "submodules are empty; running: git submodule update --init --recursive"
     git submodule update --init --recursive
 fi
-# src_VkCanvasLbLaw and src_VulkanFontEngine are shared checkouts NEXT TO this app (one copy of each).
-for d in src_VkCanvasLbLaw src_VulkanFontEngine; do
+# src_VulkanCanvas and src_VulkanFontEngine are shared checkouts NEXT TO this app (one copy of each).
+for d in src_VulkanCanvas src_VulkanFontEngine; do
     [[ -d "../$d" ]] || { echo "missing ../$d: clone it next to this app" >&2; exit 1; }
 done
 
